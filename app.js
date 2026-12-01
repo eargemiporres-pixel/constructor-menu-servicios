@@ -27,6 +27,10 @@ const DEFAULT_SERVICES = [
   { name: 'Color Confort + SuperBlend (Gelatine Butter + Proteínas y Lípidos)', category: 'Color', color: '#8a2942', active: true, tApp: 20, tExp: 40, tWash: 15, manualPrice: 59.00, desc: 'Aplicación: 20 min. Exposición: 40 min. Lavado: 15 min (aplicación del tratamiento SuperBlend, gorro térmico y aclarado).' },
   { name: 'Coloración de Barros Yukiro (Mud Therapy Color)', category: 'Color', color: '#8a2942', active: true, tApp: 30, tExp: 30, tWash: 15, manualPrice: 80.00, desc: 'Aplicación: 30 min (con masaje de pindas). Exposición: 30 min aprox. Lavado: 15 min (con acondicionador).' },
   { name: 'Servicio de Color + Mechas (Raiz/Cremiento Tsuyo + Puntos de luz Cream Light)', category: 'Color', color: '#8a2942', active: true, tApp: 30, tExp: 30, tWash: 15, manualPrice: 90.00, desc: 'Coloración de raíz/crecimiento con puntos de luz (incluye matiz y tratamiento de protección). Aplicación: 30 min. Exposición: 30 min aprox. Lavado: 15 min (regulando la porosidad en el aclarado).' },
+  { name: 'Color Alchemy Amber', category: 'Color', color: '#8a2942', active: true, tApp: 40, tExp: 40, tWash: 20, manualPrice: null },
+  { name: 'Color Alchemy Quartz', category: 'Color', color: '#8a2942', active: true, tApp: 40, tExp: 40, tWash: 20, manualPrice: null },
+  { name: 'Color Alchemy Alabaster', category: 'Color', color: '#8a2942', active: true, tApp: 40, tExp: 40, tWash: 20, manualPrice: null },
+  { name: 'Color Alchemy Obsidian', category: 'Color', color: '#8a2942', active: true, tApp: 40, tExp: 40, tWash: 20, manualPrice: null },
 
   // 0. Matización
   { name: 'Matización + Tratamiento SuperBlend', category: 'Matización', color: '#c9a35c', active: true, tApp: 15, tExp: 15, tWash: 5, manualPrice: null, desc: 'Aplicación: 15 min. Exposición: 15 min. Lavado: 5 min (solo aclarado, sin tratamiento adicional).' },
