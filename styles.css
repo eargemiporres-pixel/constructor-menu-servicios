@@ -40,16 +40,15 @@ p{margin:0;}
 
 /* ===================== Layout ===================== */
 .layout{
-  max-width:1480px;
+  max-width:1680px;
   margin:0 auto;
   padding:28px;
   display:grid;
-  /* minmax(0, …) evita que una columna se niegue a encoger por debajo del
-     ancho mínimo de su contenido (p. ej. la tabla de servicios) y acabe
-     empujando todo el layout fuera de la pantalla. La vista previa no
-     necesita tanto ancho como la tabla de servicios, así que se le da más
-     proporción al panel del constructor. */
-  grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);
+  /* La vista previa no necesita más que un ancho fijo y modesto (es una
+     miniatura); dejar la columna del constructor como minmax(0,1fr) hace
+     que se quede con TODO el ancho restante, para que la tabla de
+     servicios quepa entera sin tener que arrastrarla hacia los lados. */
+  grid-template-columns:minmax(0,1fr) minmax(260px,320px);
   gap:24px;
   align-items:start;
 }
@@ -58,7 +57,7 @@ p{margin:0;}
    también se aplicarían al imprimir — y el contenido del formulario, aunque
    quede oculto por la impresión, sigue ocupando espacio en el documento y
    puede alargar el PDF con páginas en blanco. */
-@media screen and (max-width:980px){
+@media screen and (max-width:1050px){
   .layout{grid-template-columns:minmax(0,1fr);}
 }
 
@@ -70,7 +69,7 @@ p{margin:0;}
   padding:22px 24px;
   min-width:0;
 }
-.preview-panel{padding:22px 24px 28px;}
+.preview-panel{padding:18px 18px 22px;}
 .preview-sticky{position:sticky; top:20px;}
 
 .block{margin-bottom:26px;}
@@ -150,34 +149,39 @@ p{margin:0;}
 
 /* ===================== Table ===================== */
 .table-wrap{overflow-x:auto; border:1px solid var(--app-border); border-radius:10px;}
-#servicesTable{border-collapse:collapse; width:100%; min-width:950px;}
+#servicesTable{border-collapse:collapse; width:100%; min-width:0;}
 #servicesTable thead th{
   background:#f8f4ea;
   color:var(--app-accent-dark);
-  font-size:.72rem;
+  font-size:.68rem;
   text-transform:uppercase;
-  letter-spacing:.03em;
-  padding:10px 8px;
+  letter-spacing:.02em;
+  padding:8px 4px;
   text-align:center;
   border-bottom:1px solid var(--app-border);
 }
-#servicesTable thead th span{font-size:.62rem; text-transform:none; color:var(--app-muted);}
-.col-name{text-align:left !important; min-width:220px;}
-.col-cat{min-width:130px;}
-#servicesTable tbody td{padding:6px 6px; border-bottom:1px solid #f0ece2; vertical-align:middle;}
+#servicesTable thead th span{font-size:.6rem; text-transform:none; color:var(--app-muted);}
+.col-name{text-align:left !important; min-width:150px;}
+.col-cat{min-width:95px;}
+#servicesTable tbody td{padding:5px 4px; border-bottom:1px solid #f0ece2; vertical-align:middle;}
 #servicesTable tbody tr:last-child td{border-bottom:none;}
 #servicesTable tbody tr.is-inactive{opacity:.45;}
-.row-name-input{width:100%; min-width:150px;}
-.row-cat-input{width:100%; min-width:130px;}
-.row-time-input{width:62px; text-align:center;}
-.row-color-input{width:28px; height:28px; padding:0; border:none; background:none; cursor:pointer;}
-.cell-total{white-space:nowrap; font-weight:600; text-align:center; font-size:.85rem;}
-.cell-price{white-space:nowrap; font-weight:700; text-align:center; color:var(--app-accent-dark); font-size:.92rem;}
+.row-name-input{width:100%; min-width:120px; font-size:.85rem; padding:7px 8px;}
+.row-cat-input{width:100%; min-width:90px; font-size:.8rem; padding:7px 6px;}
+.row-time-input{width:48px; text-align:center; padding:7px 2px; font-size:.85rem;}
+/* Sin esto, las flechas del input numérico se comen casi todo el ancho de
+   una caja tan estrecha y el número queda cortado (p. ej. "20" se ve "2"). */
+.row-time-input::-webkit-outer-spin-button,
+.row-time-input::-webkit-inner-spin-button{-webkit-appearance:none; margin:0;}
+.row-time-input{-moz-appearance:textfield;}
+.row-color-input{width:24px; height:24px; padding:0; border:none; background:none; cursor:pointer;}
+.cell-total{white-space:nowrap; font-weight:600; text-align:center; font-size:.8rem;}
+.cell-price{white-space:nowrap; font-weight:700; text-align:center; color:var(--app-accent-dark); font-size:.88rem;}
 
-.price-cell{display:flex; align-items:center; gap:4px; justify-content:center;}
+.price-cell{display:flex; align-items:center; gap:3px; justify-content:center;}
 .row-price-input{
-  width:78px; text-align:center; font-weight:700; color:var(--app-accent-dark);
-  border-color:var(--app-border);
+  width:72px; text-align:center; font-weight:700; color:var(--app-accent-dark);
+  border-color:var(--app-border); padding:7px 4px; font-size:.85rem;
 }
 /* Quita las flechas del input numérico: en una caja tan estrecha se comen
    espacio que hace falta para el propio precio. */
@@ -204,19 +208,19 @@ p{margin:0;}
 }
 .use-recommended-btn:hover{color:var(--app-accent);}
 
-.row-actions{display:flex; align-items:center; justify-content:center; gap:4px;}
+.row-actions{display:flex; align-items:center; justify-content:center; gap:1px;}
 .order-btn, .del-btn{
-  border:none; background:none; cursor:pointer; font-size:.95rem; padding:4px 7px; border-radius:6px; color:var(--app-muted);
+  border:none; background:none; cursor:pointer; font-size:.88rem; padding:3px 4px; border-radius:6px; color:var(--app-muted);
 }
 .order-btn:hover{background:#f0ece2; color:var(--app-text);}
 .order-btn:disabled{opacity:.3; cursor:default;}
 .order-btn:disabled:hover{background:none;}
 .del-btn{color:#b3554b;}
 .del-btn:hover{background:#fbe6e3;}
-.check-input{transform:scale(1.15); cursor:pointer;}
+.check-input{transform:scale(1.1); cursor:pointer;}
 
 .drag-handle{
-  cursor:grab; color:var(--app-muted); font-size:1rem; padding:4px 5px;
+  cursor:grab; color:var(--app-muted); font-size:.9rem; padding:3px 3px;
   border-radius:6px; line-height:1; user-select:none; touch-action:none;
 }
 .drag-handle:hover{background:#f0ece2; color:var(--app-text);}
@@ -291,13 +295,13 @@ tr.drag-over-below{box-shadow:inset 0 -2px 0 0 var(--app-accent);}
 .preview-frame{
   background:#e9e4d6;
   border-radius:10px;
-  padding:18px;
+  padding:12px;
   display:flex;
   justify-content:center;
   max-height:78vh;
   overflow:auto;
 }
-.menu-sheet-scale{width:100%; max-width:420px;}
+.menu-sheet-scale{width:100%; max-width:280px;}
 .preview-note{margin-top:10px; font-size:.75rem; color:var(--app-muted); line-height:1.4; text-align:center;}
 
 /* ===================== Menu sheet (the actual "PDF" content) ===================== */
@@ -446,7 +450,7 @@ tr.drag-over-below{box-shadow:inset 0 -2px 0 0 var(--app-accent);}
    teléfono — si no, en tablet quedaría una tabla apretada con scroll
    horizontal en vez de algo cómodo de leer. "screen": ver la nota sobre
    @page A4 (~794px) más arriba, en el primer @media de .layout. */
-@media screen and (max-width:980px){
+@media screen and (max-width:1050px){
   /* Todo aquí va con el id #servicesTable por dos motivos: (1) gana en
      especificidad a su propio min-width:1080px de fuera del media query,
      y (2) evita que estas reglas "table/tr/td genéricos" se cuelen en las
