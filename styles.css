@@ -533,7 +533,17 @@ tr.drag-over-below{box-shadow:inset 0 -2px 0 0 var(--app-accent);}
      como mínimo 10mm de borde en blanco, también las que genera la
      paginación automática. */
   @page{ size:A4; margin:10mm; }
-  html, body{height:auto;}
+  /* !important y en html/body además de en .menu-sheet: a veces el PDF sale
+     en blanco y negro al "Guardar como PDF" aunque la casilla de "gráficos
+     de fondo" esté activada — reforzar esto en todo el documento, con
+     prioridad máxima, es lo más fiable entre navegadores para que el color
+     no se pierda. (Si el propio diálogo de impresión tiene un desplegable
+     de "Color / Blanco y negro" puesto en blanco y negro, eso ya no
+     depende del código de la página: hay que cambiarlo ahí.) */
+  html, body{
+    height:auto;
+    -webkit-print-color-adjust:exact !important; print-color-adjust:exact !important; color-adjust:exact !important;
+  }
   body *{visibility:hidden;}
   .print-only, .print-only *{visibility:visible;}
   .print-only{
@@ -552,7 +562,7 @@ tr.drag-over-below{box-shadow:inset 0 -2px 0 0 var(--app-accent);}
     box-shadow:none; overflow:visible;
   }
   .menu-sheet, .menu-sheet *{
-    -webkit-print-color-adjust:exact; print-color-adjust:exact; color-adjust:exact;
+    -webkit-print-color-adjust:exact !important; print-color-adjust:exact !important; color-adjust:exact !important;
   }
   .ms-category{break-inside:avoid; page-break-inside:avoid;}
   .ms-row{break-inside:avoid; page-break-inside:avoid;}
