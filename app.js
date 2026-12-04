@@ -230,6 +230,24 @@ function renderTable() {
   el.servicesBody.innerHTML = state.services.map((s, i) => rowTemplate(s, i, state.services.length)).join('');
 }
 
+// Al escribir en aplicación/exposición/lavado hace falta refrescar duración y
+// precio de esa misma fila, pero sin volver a crear los <input> (un
+// renderTable() completo destruye y recrea el nodo con foco, y el cursor/
+// selección salta al principio en cada pulsación).
+function updateRowComputedCells(row, s) {
+  const d = duration(s);
+  const p = price(s);
+  const manual = isManual(s);
+  const totalCell = row.querySelector('.cell-total');
+  if (totalCell) totalCell.textContent = formatDuration(d);
+  const priceInput = row.querySelector('.row-price-input');
+  if (priceInput && !manual && document.activeElement !== priceInput) {
+    priceInput.value = p.toFixed(2);
+  }
+  const hintWrap = row.querySelector('.price-hint-wrap');
+  if (hintWrap) hintWrap.innerHTML = recommendedHint(s, p);
+}
+
 function rowTemplate(s, index, total) {
   const d = duration(s);
   const p = price(s);
@@ -249,7 +267,7 @@ function rowTemplate(s, index, total) {
           <input type="number" min="0" step="0.01" class="row-price-input ${manual ? 'is-manual' : ''}" data-field="manualPrice" value="${p.toFixed(2)}" title="${manual ? 'Precio manual' : 'Precio automático (tarifa × duración)'}">
           ${manual ? '<button type="button" class="price-reset-btn" title="Volver al precio automático">↺</button>' : ''}
         </div>
-        ${recommendedHint(s, p)}
+        <div class="price-hint-wrap">${recommendedHint(s, p)}</div>
       </td>
       <td class="col-actions">
         <div class="row-actions">
@@ -442,9 +460,18 @@ el.servicesBody.addEventListener('input', e => {
   }
   else s[field] = e.target.value;
 
-  // Avoid a full re-render on every keystroke for text-like fields (keeps focus/caret).
-  if (field === 'name' || field === 'category' || field === 'color' || field === 'manualPrice') {
-    if (field === 'category') { renderCategoryList(); renderCategoryManager(); }
+  // Avoid a full re-render on every keystroke for fields the person types
+  // into directly — recrear el <input> le hace perder el foco y el cursor
+  // salta al principio en cada pulsación. Solo se actualiza lo que de
+  // verdad cambia en pantalla.
+  if (field === 'name' || field === 'color' || field === 'manualPrice') {
+    renderMenuSheet(el.menuSheet);
+  } else if (field === 'tApp' || field === 'tExp' || field === 'tWash') {
+    updateRowComputedCells(row, s);
+    renderMenuSheet(el.menuSheet);
+  } else if (field === 'category') {
+    renderCategoryList();
+    renderCategoryManager();
     renderMenuSheet(el.menuSheet);
   } else {
     renderTable();

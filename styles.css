@@ -168,12 +168,10 @@ p{margin:0;}
 #servicesTable tbody tr.is-inactive{opacity:.45;}
 .row-name-input{width:100%; min-width:120px; font-size:.85rem; padding:7px 8px;}
 .row-cat-input{width:100%; min-width:90px; font-size:.8rem; padding:7px 6px;}
-.row-time-input{width:48px; text-align:center; padding:7px 2px; font-size:.85rem;}
-/* Sin esto, las flechas del input numérico se comen casi todo el ancho de
-   una caja tan estrecha y el número queda cortado (p. ej. "20" se ve "2"). */
-.row-time-input::-webkit-outer-spin-button,
-.row-time-input::-webkit-inner-spin-button{-webkit-appearance:none; margin:0;}
-.row-time-input{-moz-appearance:textfield;}
+/* Ancho suficiente para que quepan las flechas de subir/bajar (de 5 en 5,
+   ver step="5" en el HTML) y un número de 3 cifras como "210" sin que se
+   corte ninguno de los dos. */
+.row-time-input{width:62px; text-align:center; padding:6px 1px 6px 6px; font-size:.85rem;}
 .row-color-input{width:24px; height:24px; padding:0; border:none; background:none; cursor:pointer;}
 .cell-total{white-space:nowrap; font-weight:600; text-align:center; font-size:.8rem;}
 .cell-price{white-space:nowrap; font-weight:700; text-align:center; color:var(--app-accent-dark); font-size:.88rem;}
