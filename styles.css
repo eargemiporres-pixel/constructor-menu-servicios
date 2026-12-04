@@ -323,6 +323,21 @@ tr.drag-over-below{box-shadow:inset 0 -2px 0 0 var(--app-accent);}
 .ms-subtitle{font-size:10.4pt; text-transform:uppercase; letter-spacing:.18em; margin-top:4px;}
 .ms-body{flex:1; padding:0 6% 4%; overflow:hidden;}
 .print-only .ms-body{overflow:visible;}
+
+/* La miniatura en pantalla fuerza el alto de una sola página A4 con
+   overflow:hidden para recortar limpio. Pero el pie y la guía de tiempos
+   tienen overflow:visible (igual que en impresión, donde sí deben fluir y
+   saltar de página), así que flexbox no los encoge: .ms-body es el único
+   que cede espacio y queda aplastado a unos pocos píxeles, dejando ver
+   fragmentos sueltos del pie y de "Guía de tiempos" en vez del menú. En
+   impresión esto no afecta: ahí la hoja crece con height:auto y nunca
+   entra este recorte. */
+@media screen{
+  #menuSheet > .ms-footer,
+  #menuSheet > .ms-times-page{
+    display:none;
+  }
+}
 .ms-category{margin-top:4%;}
 .ms-category:first-child{margin-top:0;}
 .ms-category-title{
