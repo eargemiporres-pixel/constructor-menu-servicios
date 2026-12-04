@@ -338,8 +338,14 @@ tr.drag-over-below{box-shadow:inset 0 -2px 0 0 var(--app-accent);}
     display:none;
   }
 }
-.ms-category{margin-top:4%;}
-.ms-category:first-child{margin-top:0;}
+/* padding-top, no margin-top: en impresión, cuando una categoría cae justo
+   al principio de una página nueva (salto de página automático, no forzado),
+   Chromium recorta el margin-top de ese elemento a 0 (igual que ya pasaba
+   con el padding del @page, ver más abajo). El padding no se recorta así,
+   por eso con él sí queda aire entre el fondo verde y el título en todas
+   las páginas, no solo en la primera. */
+.ms-category{padding-top:4%;}
+.ms-category:first-child{padding-top:0;}
 .ms-category-title{
   font-family:'Playfair Display',serif;
   font-weight:600;
